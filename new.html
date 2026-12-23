@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CoolGuyHT</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #b8b8b8;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 48px;
+      font-weight: 500;
+      color: #000000;
+    }
+
+    .chat-area {
+      width: 100%;
+      max-width: 700px;
+      max-height: 60vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 10px;
+    }
+
+    .message {
+      max-width: 380px;
+      font-size: 18px;
+      line-height: 1.4;
+      color: #000000;
+    }
+
+    .reply {
+      align-self: flex-end;
+      text-align: right;
+      font-weight: bold;
+    }
+
+    #userInput {
+      width: 360px;
+      max-width: 90vw;
+      height: 75px;
+      background-color: #050505;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 28px;
+      text-align: center;
+      caret-color: #ffffff;
+      outline: none;
+      margin-bottom: 40px;
+    }
+  </style>
+</head>
+<body>
+  <h1>CoolGuyAI</h1>
+
+  <div class="chat-area" id="chatArea">
+    <div class="message">Hi There! I am CoolGuyHT. Ask me about style, fashion terms, or just chat 😎✌️ P.S check out the code on github for some easter eggs</div>
+  </div>
+
+  <input id="userInput" type="text" placeholder="Type here..." autocomplete="off" />
+
+  <script>
+    const wordDatabase = {
+      cool: "Cool means awesome or calm and relaxed.",
+      game: "A game is an activity with rules that people play for fun.",
+      pizza: "Pizza is a baked dough dish usually topped with sauce and cheese.",
+      accessory: "An extra item you wear, like a hat, belt, or necklace, to finish an outfit.",
+      apparel: "Clothes you wear on your body, from shirts to sneakers.",
+      apron: "A cloth cover tied in front to keep your clothes clean.",
+      atelier: "A workshop or studio where fashion designers make clothes.",
+      "avant-garde": "Wild, new, or super unusual clothing ideas that break normal rules.",
+      backless: "A shirt or dress with no fabric covering the back.",
+      boho: "A relaxed, artsy style with flowing clothes, patterns, and fringes.",
+      boutique: "A small, trendy shop that sells special or stylish clothes.",
+      brand: "The name or logo a company uses so people recognize its clothes.",
+      brooch: "A decorative pin you clip onto a jacket, shirt, or scarf.",
+      buckle: "A metal clasp used to fasten a belt, strap, or shoe.",
+      cargo: "Pants or shorts with extra pockets on the sides.",
+      casual: "Everyday, comfy clothes like t-shirts, jeans, and hoodies.",
+      catwalk: "A long, narrow stage where models walk to show off outfits.",
+      chic: "Stylish, neat, and cool in an effortless way.",
+      collar: "The part of a shirt or coat that wraps around your neck.",
+      couture: "Fancy, custom-made clothes sewn by hand for one person.",
+      cuff: "The folded or banded edge at the end of a sleeve or pant leg.",
+      denim: "Tough, woven cotton fabric most famous for blue jeans.",
+      designer: "A person who plans and creates new styles of clothes.",
+      embroidered: "Decorated with stitched patterns or pictures made with thread.",
+      ensemble: "A whole outfit worn together, including matching pieces.",
+      fad: "A trend that gets super popular fast and fades away quickly.",
+      flannel: "Soft, cozy fabric often made in plaid or checked patterns.",
+      fleece: "Warm, fuzzy fabric that feels like soft wool without being heavy.",
+      footwear: "Anything you wear on your feet, like shoes, boots, or sandals.",
+      fringe: "Loose hanging threads or strips along an edge that swing when you move.",
+      graphic: "A bold picture, word, or design printed on a shirt.",
+      hem: "The neat folded edge sewn along the bottom of clothes.",
+      hoodie: "A sweatshirt with a hood attached to cover your head.",
+      iconic: "So famous and memorable that people recognize it right away.",
+      jersey: "Soft, stretchy knit fabric used for t-shirts and sports shirts.",
+      label: "A tag sewn inside clothes with the brand name, size, or care tips.",
+      lapel: "The folded-back flaps on the front of a jacket or coat.",
+      layering: "Wearing several pieces of clothes on top of each other, like a tee, shirt, and jacket.",
+      linen: "Lightweight, breezy fabric made from flax plants, great for warm days.",
+      loungewear: "Super comfy clothes made for relaxing around the house.",
+      minimalist: "A simple, clean style with plain colors and few extras.",
+      monochrome: "An outfit made mostly of one color and different shades of that color.",
+      outfit: "A set of clothes and shoes you pick to wear together.",
+      oversized: "Cut extra big and roomy on purpose for a loose fit.",
+      pattern: "A repeating shape, stripe, polka dot, or picture on fabric.",
+      plaid: "A pattern of crossing lines and squares in different colors.",
+      pleat: "A neat fold pressed or sewn into fabric so it has extra room or shape.",
+      retro: "A style that copies older looks from past decades.",
+      silhouette: "The overall outer shape or outline of an outfit.",
+      stitch: "A single loop of thread made when sewing fabric together.",
+      streetwear: "Casual city style inspired by skateboards, sneakers, and hip-hop.",
+      tailored: "Cut and fitted carefully so clothes sit neatly on the body.",
+      trend: "A style, color, or item that lots of people like right now.",
+           uhhh: "What do you mean by that??",
+      wow: "You're welcome!",
+      "oh i see now": "I have no eyes. What can you see?",
+      joe: "Sick name",
+      "i not into fashin": "sorry i was programmed like this D:",
+      "why did didididididididididiiddiid": "IDK",
+      "what can you do": "to be plain; i dont really know",
+      "can you generate a photo": "no",
+      "why not?": "how am i supposed to know?",
+      "what do you look like?": "I would highly unrecomend it, but if you really want to know... https://brovgames.my.canva.site/coolguyai (password is Coolguyuser96)",
+"is that really what you look like?": "I think so.",
+"buy me a sweatshirt": "im kinda broke....",
+"BRUH": "Yeahhhh....",
+    };
+
+    const outfitIdeas = [
+      "Try an oversized graphic tee, cargo pants, and clean sneakers for an effortless streetwear vibe. 🔥",
+      "Go monochrome: pair a relaxed linen shirt with matching tailored trousers. Super clean. ✨",
+      "Layer a cozy flannel over a plain hoodie with classic denim jeans—always a win. 😎",
+      "Keep it minimalist: a crisp white tee, dark jeans, and one bold accessory like a chain or cap. ✌️"
+    ];
+
+    const smallTalk = [
+      { triggers: ["hello", "hi", "hey", "yo", "sup"], replies: ["Yo! What's on your mind today? 😎", "Hey there! Ask me a word or say 'outfit idea' ✌️"] },
+      { triggers: ["how are you", "how r u", "whats up", "what's up"], replies: ["Living the dream in your browser! How are you doing? 😎", "Chilling and ready to help. What's good? ✌️"] },
+      { triggers: ["who are you", "what are you", "your name"], replies: ["I'm CoolGuyAI—100% self-contained, zero downloads, pure style and smarts. 😎"] },
+      { triggers: ["thank", "thanks", "thx"], replies: ["Anytime! You got it. ✌️", "No problem at all! 😎"] },
+      { triggers: ["bye", "goodbye", "see ya"], replies: ["Catch you later! Stay cool. 😎✌️"] }
+    ];
+
+    let userName = "";
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function generateReply(rawText) {
+      const cleaned = rawText.trim().toLowerCase();
+      const cleanNoPunct = cleaned.replace(/[?!.,]/g, "");
+
+      // 1. Check if user shares their name
+      const nameMatch = cleanNoPunct.match(/(?:my name is|i am|im|i'm)\s+([a-z]+)/);
+      if (nameMatch && !wordDatabase[nameMatch[1]]) {
+        userName = nameMatch[1].charAt(0).toUpperCase() + nameMatch[1].slice(1);
+        return `Nice to meet you, ${userName}! Looking sharp today. 😎 What can I help you with?`;
+      }
+
+      // 2. Check for outfit advice requests
+      if (cleaned.includes("outfit") || cleaned.includes("wear") || cleaned.includes("style me")) {
+        return pickRandom(outfitIdeas);
+      }
+
+      // 3. Check for random word request
+      if (cleaned.includes("random")) {
+        const keys = Object.keys(wordDatabase);
+        const randomKey = pickRandom(keys);
+        return `Random word — **${randomKey}**: ${wordDatabase[randomKey]}`;
+      }
+
+      // 4. Exact match in dictionary
+      if (wordDatabase[cleanNoPunct]) {
+        return wordDatabase[cleanNoPunct];
+      }
+
+      // 5. Keyword search inside full sentences (e.g., "what does streetwear mean?")
+      const words = cleanNoPunct.split(/\s+/);
+      for (const word of words) {
+        if (wordDatabase[word]) {
+          return wordDatabase[word];
+        }
+      }
+      // Also check multi-word/hyphenated keys like "avant-garde"
+      for (const key of Object.keys(wordDatabase)) {
+        if (cleaned.includes(key)) {
+          return wordDatabase[key];
+        }
+      }
+
+      // 6. Small talk matching
+      for (const group of smallTalk) {
+        for (const trigger of group.triggers) {
+          if (cleanNoPunct === trigger || cleanNoPunct.includes(trigger)) {
+            return pickRandom(group.replies);
+          }
+        }
+      }
+
+      // 7. Smart fallback
+      const prefix = userName ? `Look ${userName}, ` : "Hmm, ";
+      return `${prefix}I don't know that one yet—try asking me about a fashion word (like "streetwear" or "avant-garde"), or ask for an "outfit idea"! 😎`;
+    }
+
+    const input = document.getElementById("userInput");
+    const chatArea = document.getElementById("chatArea");
+
+    input.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        const text = input.value.trim();
+        if (!text) return;
+
+        const userBubble = document.createElement("div");
+        userBubble.className = "message reply";
+        userBubble.textContent = text;
+        chatArea.appendChild(userBubble);
+
+        const botBubble = document.createElement("div");
+        botBubble.className = "message";
+        botBubble.textContent = generateReply(text);
+        chatArea.appendChild(botBubble);
+
+        chatArea.scrollTop = chatArea.scrollHeight;
+        input.value = "";
+      }
+    });
+  </script>
+</body>
+</html>
